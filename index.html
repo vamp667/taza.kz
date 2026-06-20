@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAZA — Химчистка в Шымкенте | диваны, ковры, авто, банкетные залы</title>
+<meta name="description" content="Профессиональная химчистка в Шымкенте: диваны, ковры, мебель, салон авто, банкетные залы. Выезд на дом. Безопасные средства. Звоните!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0d1b14;
+    --deep:#103024;
+    --green:#1a7a4f;
+    --green-bright:#27c07a;
+    --mint:#d6f5e3;
+    --foam:#f3faf5;
+    --cream:#fbfdfb;
+    --sun:#ffd23f;
+    --line:rgba(13,27,20,.10);
+    --shadow:0 18px 50px -20px rgba(16,48,36,.35);
+    --r:22px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Manrope',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Unbounded',sans-serif;line-height:1.05;letter-spacing:-.02em}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .lang-hide{display:none!important}
+
+  /* ===== HEADER ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(251,253,251,.82);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Unbounded';font-weight:700;font-size:1.4rem;letter-spacing:-.03em}
+  .logo .mark{
+    width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(140deg,var(--green-bright),var(--green));
+    display:grid;place-items:center;color:#fff;font-size:1.1rem;
+    box-shadow:0 8px 20px -6px rgba(39,192,122,.6);
+  }
+  .nav-links{display:flex;gap:30px;align-items:center;font-weight:600;font-size:.95rem}
+  .nav-links a{opacity:.75;transition:opacity .2s}
+  .nav-links a:hover{opacity:1}
+  .nav-right{display:flex;align-items:center;gap:16px}
+  .lang-switch{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-weight:700;font-size:.82rem}
+  .lang-switch button{border:none;background:transparent;padding:7px 14px;cursor:pointer;font-family:inherit;font-weight:700;color:var(--ink);opacity:.5;transition:.2s}
+  .lang-switch button.active{background:var(--ink);color:#fff;opacity:1}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--green);color:#fff;font-weight:700;
+    padding:13px 24px;border-radius:999px;border:none;cursor:pointer;
+    font-family:inherit;font-size:.95rem;transition:transform .15s, box-shadow .2s;
+    box-shadow:0 10px 26px -10px rgba(26,122,79,.7);
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px -10px rgba(26,122,79,.8)}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+  .btn.wa{background:#25D366;box-shadow:0 10px 26px -10px rgba(37,211,102,.7)}
+  .burger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px}
+  .burger span{width:26px;height:2.5px;background:var(--ink);border-radius:2px;transition:.3s}
+
+  /* ===== HERO ===== */
+  .hero{position:relative;padding:72px 0 90px;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:-2;
+    background:
+      radial-gradient(900px 500px at 78% -10%, var(--mint), transparent 60%),
+      radial-gradient(700px 500px at -10% 110%, #eafaf0, transparent 60%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:8px 16px;font-weight:700;font-size:.8rem;letter-spacing:.02em;
+    color:var(--green);margin-bottom:24px;box-shadow:var(--shadow)
+  }
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--green-bright);box-shadow:0 0 0 4px rgba(39,192,122,.25)}
+  .hero h1{font-size:clamp(2.4rem,5vw,4rem);margin-bottom:22px}
+  .hero h1 .hl{position:relative;color:var(--green);white-space:nowrap}
+  .hero h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:14px;background:var(--sun);opacity:.55;z-index:-1;border-radius:4px}
+  .hero p.lead{font-size:1.15rem;opacity:.8;max-width:520px;margin-bottom:32px;font-weight:500}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px}
+  .trust{display:flex;gap:30px;flex-wrap:wrap}
+  .trust .item{display:flex;flex-direction:column}
+  .trust .num{font-family:'Unbounded';font-weight:700;font-size:1.7rem;color:var(--deep)}
+  .trust .lbl{font-size:.85rem;opacity:.65;font-weight:600}
+
+  .hero-visual{position:relative}
+  .hero-photo{
+    border-radius:28px;overflow:hidden;box-shadow:var(--shadow);
+    aspect-ratio:4/5;background:#cdeede;
+  }
+  .hero-photo img,.hero-photo svg{width:100%;height:100%;object-fit:cover}
+  .float-card{
+    position:absolute;background:#fff;border-radius:18px;padding:16px 20px;
+    box-shadow:var(--shadow);display:flex;align-items:center;gap:13px;font-weight:700;
+  }
+  .float-card .ic{width:42px;height:42px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:1.3rem}
+  .float-card small{display:block;font-weight:600;opacity:.6;font-size:.78rem}
+  .fc-1{top:24px;left:-30px}
+  .fc-2{bottom:30px;right:-26px}
+
+  /* ===== MARQUEE ===== */
+  .marquee{background:var(--ink);color:#fff;padding:18px 0;overflow:hidden;white-space:nowrap}
+  .marquee .track{display:inline-flex;gap:48px;animation:scroll 22s linear infinite;font-family:'Unbounded';font-weight:600;font-size:1.05rem}
+  .marquee .track span{display:inline-flex;align-items:center;gap:48px;opacity:.85}
+  .marquee .track i{color:var(--green-bright);font-style:normal}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ===== SECTION GENERIC ===== */
+  section{padding:90px 0}
+  .sec-head{max-width:640px;margin-bottom:54px}
+  .sec-tag{font-weight:800;color:var(--green);letter-spacing:.08em;text-transform:uppercase;font-size:.82rem;margin-bottom:14px;display:block}
+  .sec-head h2{font-size:clamp(1.9rem,3.6vw,2.9rem);margin-bottom:16px}
+  .sec-head p{opacity:.72;font-size:1.08rem;font-weight:500}
+
+  /* ===== SERVICES ===== */
+  .services{background:var(--foam)}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .svc{
+    background:#fff;border-radius:var(--r);overflow:hidden;
+    border:1px solid var(--line);transition:transform .25s, box-shadow .25s;
+    display:flex;flex-direction:column;
+  }
+  .svc:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .svc .ph{aspect-ratio:16/11;overflow:hidden;background:#dcefe3}
+  .svc .ph img,.svc .ph svg{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .svc:hover .ph img,.svc:hover .ph svg{transform:scale(1.06)}
+  .svc .body{padding:24px;flex:1;display:flex;flex-direction:column}
+  .svc h3{font-size:1.25rem;margin-bottom:9px}
+  .svc p{opacity:.7;font-size:.95rem;font-weight:500;flex:1}
+  .svc .price{margin-top:18px;display:flex;align-items:baseline;gap:7px;border-top:1px dashed var(--line);padding-top:16px}
+  .svc .price b{font-family:'Unbounded';font-size:1.45rem;color:var(--deep)}
+  .svc .price small{opacity:.55;font-weight:600;font-size:.85rem}
+
+  /* ===== STEPS ===== */
+  .steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:step}
+  .step{background:var(--foam);border-radius:var(--r);padding:30px 26px;position:relative;border:1px solid var(--line)}
+  .step .n{font-family:'Unbounded';font-weight:800;font-size:2.4rem;color:var(--green-bright);opacity:.4;line-height:1}
+  .step h3{font-size:1.18rem;margin:14px 0 8px}
+  .step p{opacity:.7;font-size:.93rem;font-weight:500}
+
+  /* ===== WHY ===== */
+  .why{background:var(--deep);color:#fff}
+  .why .sec-head h2,.why .sec-head{color:#fff}
+  .why .sec-head p{color:rgba(255,255,255,.7)}
+  .why .sec-tag{color:var(--green-bright)}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .why-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:30px}
+  .why-card .ic{width:54px;height:54px;border-radius:15px;background:var(--green);display:grid;place-items:center;font-size:1.6rem;margin-bottom:18px}
+  .why-card h3{font-size:1.2rem;margin-bottom:9px}
+  .why-card p{color:rgba(255,255,255,.72);font-size:.95rem;font-weight:500}
+
+  /* ===== FORM ===== */
+  .contact{background:linear-gradient(160deg,var(--foam),#fff)}
+  .form-shell{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center}
+  .form-side h2{font-size:clamp(1.9rem,3.4vw,2.7rem);margin-bottom:16px}
+  .form-side p{opacity:.72;font-size:1.05rem;margin-bottom:26px;font-weight:500}
+  .form-side .contact-line{display:flex;align-items:center;gap:13px;margin-bottom:16px;font-weight:600}
+  .form-side .contact-line .ic{width:46px;height:46px;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:1.3rem}
+  .form-side .contact-line small{display:block;opacity:.55;font-weight:600;font-size:.8rem}
+  .form-card{
+    background:#fff;border-radius:26px;padding:40px;
+    box-shadow:var(--shadow);border:1px solid var(--line);
+  }
+  .form-card h3{font-size:1.4rem;margin-bottom:6px}
+  .form-card .sub{opacity:.6;font-size:.95rem;margin-bottom:24px;font-weight:500}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-weight:700;font-size:.88rem;margin-bottom:7px}
+  .field input,.field select,.field textarea{
+    width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:13px;
+    font-family:inherit;font-size:1rem;background:var(--cream);transition:border .2s, box-shadow .2s;
+    color:var(--ink);
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:var(--green-bright);box-shadow:0 0 0 4px rgba(39,192,122,.15)
+  }
+  .field textarea{resize:vertical;min-height:90px}
+  .form-card .btn{width:100%;justify-content:center;font-size:1.05rem;padding:16px}
+  .form-note{text-align:center;font-size:.82rem;opacity:.55;margin-top:14px;font-weight:600}
+  .err{color:#d4543a;font-size:.8rem;margin-top:5px;font-weight:600;display:none}
+  .field.invalid input,.field.invalid textarea{border-color:#d4543a}
+  .field.invalid .err{display:block}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--ink);color:rgba(255,255,255,.7);padding:54px 0 30px}
+  .foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;margin-bottom:40px}
+  footer .logo{color:#fff;margin-bottom:14px}
+  footer p{font-size:.92rem;max-width:300px;font-weight:500}
+  .foot-col h4{color:#fff;font-family:'Unbounded';font-size:1rem;margin-bottom:16px}
+  .foot-col a{display:block;margin-bottom:10px;font-size:.92rem;font-weight:500;opacity:.75;transition:.2s}
+  .foot-col a:hover{opacity:1;color:var(--green-bright)}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:24px;text-align:center;font-size:.84rem;opacity:.55}
+
+  /* float WA */
+  .wa-float{position:fixed;bottom:24px;right:24px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 14px 34px -8px rgba(37,211,102,.7);font-size:1.9rem;transition:transform .2s;animation:pulse 2.4s infinite}
+  .wa-float:hover{transform:scale(1.08)}
+  @keyframes pulse{0%{box-shadow:0 14px 34px -8px rgba(37,211,102,.7),0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 14px 34px -8px rgba(37,211,102,.7),0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 14px 34px -8px rgba(37,211,102,.7),0 0 0 0 rgba(37,211,102,0)}}
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:48px}
+    .hero-visual{order:-1;max-width:420px;margin:0 auto}
+    .svc-grid{grid-template-columns:repeat(2,1fr)}
+    .steps-grid{grid-template-columns:repeat(2,1fr)}
+    .why-grid{grid-template-columns:1fr}
+    .form-shell{grid-template-columns:1fr;gap:34px}
+    .nav-links{
+      position:absolute;top:74px;left:0;right:0;background:#fff;flex-direction:column;
+      padding:24px;gap:18px;border-bottom:1px solid var(--line);transform:translateY(-130%);
+      transition:transform .3s;box-shadow:var(--shadow)
+    }
+    .nav-links.open{transform:translateY(0)}
+    .burger{display:flex}
+    .nav-right .btn{display:none}
+  }
+  @media(max-width:560px){
+    .svc-grid,.steps-grid{grid-template-columns:1fr}
+    .form-card{padding:28px 22px}
+    section{padding:64px 0}
+    .float-card{display:none}
+    .trust{gap:22px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- ======= HEADER ======= -->
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo"><span class="mark">✦</span>TAZA<span style="color:var(--green)">.kz</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#services" data-ru="Услуги" data-kz="Қызметтер">Услуги</a>
+      <a href="#steps" data-ru="Как работаем" data-kz="Қалай жұмыс істейміз">Как работаем</a>
+      <a href="#why" data-ru="Почему мы" data-kz="Неге біз">Почему мы</a>
+      <a href="#contact" data-ru="Контакты" data-kz="Байланыс">Контакты</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch">
+        <button id="ru" class="active" onclick="setLang('ru')">RU</button>
+        <button id="kz" onclick="setLang('kz')">KZ</button>
+      </div>
+      <a href="#contact" class="btn" data-ru="Оставить заявку" data-kz="Өтінім қалдыру">Оставить заявку</a>
+      <button class="burger" id="burger" aria-label="menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ======= HERO ======= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow"><span class="dot"></span><span data-ru="Химчистка №1 в Шымкенте" data-kz="Шымкенттегі №1 химчистка">Химчистка №1 в Шымкенте</span></span>
+      <h1 data-ru='Вернём чистоту <span class="hl">всему</span> — от дивана до авто' data-kz='Барлығын <span class="hl">тап-таза</span> етеміз — диваннан көлікке дейін'>Вернём чистоту <span class="hl">всему</span> — от дивана до авто</h1>
+      <p class="lead" data-ru="Профессиональная химчистка диванов, ковров, мебели, салонов авто и банкетных залов с выездом по Шымкенту. Безопасные средства, результат с первого раза." data-kz="Диван, кілем, жиһаз, көлік салоны мен банкет залдарын кәсіби химчистка. Шымкент бойынша шығып барамыз. Қауіпсіз құралдар, нәтиже бірінші реттен.">Профессиональная химчистка диванов, ковров, мебели, салонов авто и банкетных залов с выездом по Шымкенту. Безопасные средства, результат с первого раза.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn" data-ru="Рассчитать стоимость" data-kz="Бағасын есептеу">Рассчитать стоимость</a>
+        <a href="#services" class="btn ghost" data-ru="Смотреть услуги" data-kz="Қызметтерді көру">Смотреть услуги</a>
+      </div>
+      <div class="trust">
+        <div class="item"><span class="num">2500+</span><span class="lbl" data-ru="довольных клиентов" data-kz="риза клиенттер">довольных клиентов</span></div>
+        <div class="item"><span class="num">6 лет</span><span class="lbl" data-ru="на рынке" data-kz="нарықта">на рынке</span></div>
+        <div class="item"><span class="num">100%</span><span class="lbl" data-ru="безопасно для детей" data-kz="балаларға қауіпсіз">безопасно для детей</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-photo">
+        <svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Чистый светлый интерьер">
+          <defs>
+            <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#eafaf0"/><stop offset="1" stop-color="#cdeede"/>
+            </linearGradient>
+            <linearGradient id="hsofa" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2aa56a"/><stop offset="1" stop-color="#177a4c"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="1000" fill="url(#hg)"/>
+          <circle cx="640" cy="180" r="120" fill="#ffd23f" opacity=".55"/>
+          <rect x="80" y="120" width="180" height="260" rx="14" fill="#ffffff" opacity=".55"/>
+          <rect x="100" y="150" width="140" height="200" rx="8" fill="#bfe9d2"/>
+          <rect x="0" y="720" width="800" height="280" fill="#ffffff" opacity=".6"/>
+          <ellipse cx="400" cy="860" rx="300" ry="60" fill="#9fdcbb" opacity=".5"/>
+          <rect x="150" y="560" width="500" height="200" rx="40" fill="url(#hsofa)"/>
+          <rect x="170" y="500" width="120" height="130" rx="30" fill="#239a61"/>
+          <rect x="340" y="500" width="120" height="130" rx="30" fill="#239a61"/>
+          <rect x="510" y="500" width="120" height="130" rx="30" fill="#239a61"/>
+          <rect x="120" y="600" width="60" height="170" rx="24" fill="#1c8553"/>
+          <rect x="620" y="600" width="60" height="170" rx="24" fill="#1c8553"/>
+          <rect x="200" y="540" width="90" height="90" rx="18" fill="#ffd23f" opacity=".9" transform="rotate(-8 245 585)"/>
+          <rect x="500" y="540" width="90" height="90" rx="18" fill="#ffffff" opacity=".85" transform="rotate(7 545 585)"/>
+          <g fill="#ffffff">
+            <path d="M560 300 l10 26 26 10 -26 10 -10 26 -10 -26 -26 -10 26 -10 z" opacity=".95"/>
+            <path d="M250 430 l7 18 18 7 -18 7 -7 18 -7 -18 -18 -7 18 -7 z" opacity=".8"/>
+            <path d="M650 460 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5 z" opacity=".7"/>
+          </g>
+        </svg>
+      </div>
+      <div class="float-card fc-1"><span class="ic">🛋️</span><div><small data-ru="Чистка дивана" data-kz="Диван тазалау">Чистка дивана</small><span data-ru="от 8 000 ₸" data-kz="8 000 ₸-ден">от 8 000 ₸</span></div></div>
+      <div class="float-card fc-2"><span class="ic">⭐</span><div><small data-ru="Рейтинг" data-kz="Рейтинг">Рейтинг</small><span>4.9 / 5.0</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= MARQUEE ======= -->
+<div class="marquee">
+  <div class="track" id="marquee">
+    <span><i>✦</i> ДИВАНЫ <i>✦</i> КОВРЫ <i>✦</i> МАТРАСЫ <i>✦</i> САЛОН АВТО <i>✦</i> БАНКЕТНЫЕ ЗАЛЫ <i>✦</i> КРЕСЛА <i>✦</i> ШТОРЫ <i>✦</i> МЯГКАЯ МЕБЕЛЬ <i>✦</i></span>
+    <span><i>✦</i> ДИВАНЫ <i>✦</i> КОВРЫ <i>✦</i> МАТРАСЫ <i>✦</i> САЛОН АВТО <i>✦</i> БАНКЕТНЫЕ ЗАЛЫ <i>✦</i> КРЕСЛА <i>✦</i> ШТОРЫ <i>✦</i> МЯГКАЯ МЕБЕЛЬ <i>✦</i></span>
+  </div>
+</div>
+
+<!-- ======= SERVICES ======= -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag" data-ru="Наши услуги" data-kz="Біздің қызметтер">Наши услуги</span>
+      <h2 data-ru="Чистим всё, что можно почистить" data-kz="Тазалауға болатынның бәрін тазалаймыз">Чистим всё, что можно почистить</h2>
+      <p data-ru="Современное оборудование и безопасная химия. Цены указаны ориентировочно — точную стоимость скажем после осмотра." data-kz="Заманауи жабдық пен қауіпсіз химия. Бағалар шамамен — нақты құнын қарап шыққаннан кейін айтамыз.">Современное оборудование и безопасная химия. Цены указаны ориентировочно — точную стоимость скажем после осмотра.</p>
+    </div>
+    <div class="svc-grid">
+
+      <div class="svc">
+        <div class="ph"><svg viewBox="0 0 600 412" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Диван"><rect width="600" height="412" fill="#e3f5ea"/><rect x="0" y="300" width="600" height="112" fill="#cdeede"/><rect x="120" y="200" width="360" height="120" rx="26" fill="#1a7a4f"/><rect x="130" y="150" width="100" height="90" rx="20" fill="#23925d"/><rect x="250" y="150" width="100" height="90" rx="20" fill="#23925d"/><rect x="370" y="150" width="100" height="90" rx="20" fill="#23925d"/><rect x="100" y="220" width="44" height="110" rx="16" fill="#15663f"/><rect x="456" y="220" width="44" height="110" rx="16" fill="#15663f"/><rect x="160" y="175" width="64" height="64" rx="12" fill="#ffd23f" transform="rotate(-8 192 207)"/><rect x="380" y="175" width="64" height="64" rx="12" fill="#fff" opacity=".85" transform="rotate(7 412 207)"/><g fill="#fff"><path d="M430 90 l8 20 20 8 -20 8 -8 20 -8 -20 -20 -8 20 -8 z"/><path d="M150 70 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6 z" opacity=".8"/></g></svg></div>
+        <div class="body">
+          <h3 data-ru="Диваны и кресла" data-kz="Диван және кресло">Диваны и кресла</h3>
+          <p data-ru="Глубокая чистка обивки, удаление пятен, запахов, пыли и аллергенов." data-kz="Тыстаманы терең тазалау, дақтарды, иістерді, шаң мен аллергендерді кетіру.">Глубокая чистка обивки, удаление пятен, запахов, пыли и аллергенов.</p>
+          <div class="price"><b>от 8 000 ₸</b><small data-ru="за изделие" data-kz="бір зат">за изделие</small></div>
+        </div>
+      </div>
+
+      <div class="svc">
+        <div class="ph"><svg viewBox="0 0 600 412" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ковёр"><rect width="600" height="412" fill="#e3f5ea"/><rect x="90" y="70" width="420" height="272" rx="14" fill="#1a7a4f"/><rect x="118" y="98" width="364" height="216" rx="6" fill="#23925d"/><rect x="150" y="130" width="300" height="152" rx="4" fill="none" stroke="#ffd23f" stroke-width="6"/><circle cx="300" cy="206" r="54" fill="none" stroke="#ffd23f" stroke-width="6"/><path d="M300 170 l12 30 30 0 -24 20 10 32 -28 -20 -28 20 10 -32 -24 -20 30 0 z" fill="#fff" opacity=".9"/><g fill="#fff"><path d="M180 150 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 z"/><path d="M420 150 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 z"/><path d="M180 250 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 z"/><path d="M420 250 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 z"/></g></svg></div>
+        <div class="body">
+          <h3 data-ru="Ковры и паласы" data-kz="Кілем және палас">Ковры и паласы</h3>
+          <p data-ru="Чистка ковров любого размера и ворса. Заберём, почистим и привезём обратно." data-kz="Кез келген өлшемдегі кілемді тазалау. Алып кетеміз, тазалап, кері әкелеміз.">Чистка ковров любого размера и ворса. Заберём, почистим и привезём обратно.</p>
+          <div class="price"><b>от 1 200 ₸</b><small data-ru="за м²" data-kz="м² үшін">за м²</small></div>
+        </div>
+      </div>
+
+      <div class="svc">
+        <div class="ph"><svg viewBox="0 0 600 412" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Салон автомобиля"><rect width="600" height="412" fill="#e3f5ea"/><rect x="0" y="320" width="600" height="92" fill="#cdeede"/><path d="M90 290 q10 -120 90 -140 l240 0 q70 18 90 140 z" fill="#1a7a4f"/><path d="M150 175 l200 0 q40 10 52 95 l-292 0 q4 -75 40 -95 z" fill="#bfe9d2"/><line x1="250" y1="170" x2="250" y2="270" stroke="#1a7a4f" stroke-width="8"/><circle cx="165" cy="300" r="48" fill="#15663f"/><circle cx="165" cy="300" r="22" fill="#cdeede"/><circle cx="435" cy="300" r="48" fill="#15663f"/><circle cx="435" cy="300" r="22" fill="#cdeede"/><g fill="#fff"><path d="M430 110 l9 22 22 9 -22 9 -9 22 -9 -22 -22 -9 22 -9 z"/><path d="M180 120 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6 z" opacity=".8"/></g></svg></div>
+        <div class="body">
+          <h3 data-ru="Салон автомобиля" data-kz="Көлік салоны">Салон автомобиля</h3>
+          <p data-ru="Полная химчистка салона: сиденья, потолок, пол, пластик. Устраняем запахи." data-kz="Салонды толық химчистка: орындықтар, төбе, еден, пластик. Иістерді кетіреміз.">Полная химчистка салона: сиденья, потолок, пол, пластик. Устраняем запахи.</p>
+          <div class="price"><b>от 25 000 ₸</b><small data-ru="за авто" data-kz="бір көлік">за авто</small></div>
+        </div>
+      </div>
+
+      <div class="svc">
+        <div class="ph"><svg viewBox="0 0 600 412" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Банкетный зал"><rect width="600" height="412" fill="#e3f5ea"/><rect x="0" y="300" width="600" height="112" fill="#cdeede"/><ellipse cx="300" cy="250" rx="180" ry="50" fill="#1a7a4f"/><rect x="120" y="250" width="360" height="60" fill="#1a7a4f"/><ellipse cx="300" cy="250" rx="180" ry="50" fill="#fff" opacity=".9"/><ellipse cx="300" cy="245" rx="120" ry="32" fill="#ffd23f" opacity=".4"/><rect x="170" y="150" width="40" height="110" rx="14" fill="#23925d"/><rect x="160" y="120" width="60" height="50" rx="16" fill="#1a7a4f"/><rect x="390" y="150" width="40" height="110" rx="14" fill="#23925d"/><rect x="380" y="120" width="60" height="50" rx="16" fill="#1a7a4f"/><rect x="285" y="170" width="30" height="80" rx="6" fill="#23925d"/><circle cx="300" cy="160" r="16" fill="#ffd23f"/><g fill="#fff"><path d="M300 80 l8 20 20 8 -20 8 -8 20 -8 -20 -20 -8 20 -8 z"/></g></svg></div>
+        <div class="body">
+          <h3 data-ru="Банкетные залы" data-kz="Банкет залдары">Банкетные залы</h3>
+          <p data-ru="Чистка стульев, скатертей, ковров и мебели в залах. Работаем по договору." data-kz="Залдағы орындықтар, дастарқан, кілем мен жиһазды тазалау. Шартпен жұмыс.">Чистка стульев, скатертей, ковров и мебели в залах. Работаем по договору.</p>
+          <div class="price"><b data-ru="Договорная" data-kz="Келісімді">Договорная</b><small data-ru="за объект" data-kz="нысан үшін">за объект</small></div>
+        </div>
+      </div>
+
+      <div class="svc">
+        <div class="ph"><svg viewBox="0 0 600 412" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Матрас и кровать"><rect width="600" height="412" fill="#e3f5ea"/><rect x="0" y="320" width="600" height="92" fill="#cdeede"/><rect x="90" y="180" width="420" height="110" rx="20" fill="#1a7a4f"/><rect x="90" y="170" width="420" height="60" rx="20" fill="#fff" opacity=".9"/><line x1="160" y1="180" x2="160" y2="225" stroke="#cdeede" stroke-width="5"/><line x1="240" y1="180" x2="240" y2="225" stroke="#cdeede" stroke-width="5"/><line x1="320" y1="180" x2="320" y2="225" stroke="#cdeede" stroke-width="5"/><line x1="400" y1="180" x2="400" y2="225" stroke="#cdeede" stroke-width="5"/><rect x="120" y="130" width="120" height="60" rx="16" fill="#ffd23f" opacity=".9"/><rect x="80" y="290" width="30" height="50" rx="8" fill="#15663f"/><rect x="490" y="290" width="30" height="50" rx="8" fill="#15663f"/><g fill="#fff"><path d="M430 100 l8 20 20 8 -20 8 -8 20 -8 -20 -20 -8 20 -8 z"/><path d="M180 90 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6 z" opacity=".8"/></g></svg></div>
+        <div class="body">
+          <h3 data-ru="Матрасы и кровати" data-kz="Матрас және төсек">Матрасы и кровати</h3>
+          <p data-ru="Удаление пылевых клещей, пятен и запахов. Дезинфекция спального места." data-kz="Шаң кенелерін, дақтар мен иістерді кетіру. Ұйықтайтын орынды дезинфекциялау.">Удаление пылевых клещей, пятен и запахов. Дезинфекция спального места.</p>
+          <div class="price"><b>от 6 000 ₸</b><small data-ru="за изделие" data-kz="бір зат">за изделие</small></div>
+        </div>
+      </div>
+
+      <div class="svc">
+        <div class="ph"><svg viewBox="0 0 600 412" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Стулья и шторы"><rect width="600" height="412" fill="#e3f5ea"/><rect x="0" y="320" width="600" height="92" fill="#cdeede"/><path d="M70 40 l180 0 l0 280 q-45 20 -90 0 q-45 -20 -90 0 z" fill="#1a7a4f"/><path d="M110 40 l0 270 M160 40 l0 280 M210 40 l0 270" stroke="#15663f" stroke-width="6" fill="none"/><rect x="60" y="30" width="200" height="22" rx="10" fill="#15663f"/><rect x="360" y="180" width="150" height="20" rx="8" fill="#1a7a4f"/><rect x="370" y="180" width="130" height="110" rx="10" fill="#23925d"/><rect x="385" y="290" width="100" height="40" rx="8" fill="#ffd23f"/><rect x="395" y="200" width="80" height="70" rx="8" fill="#1a7a4f"/><rect x="400" y="330" width="20" height="40" fill="#15663f"/><rect x="450" y="330" width="20" height="40" fill="#15663f"/><g fill="#fff"><path d="M330 80 l8 20 20 8 -20 8 -8 20 -8 -20 -20 -8 20 -8 z"/></g></svg></div>
+        <div class="body">
+          <h3 data-ru="Стулья и шторы" data-kz="Орындық және перде">Стулья и шторы</h3>
+          <p data-ru="Мягкие стулья, пуфы, портьеры и тюль. Бережная чистка деликатных тканей." data-kz="Жұмсақ орындық, пуф, перде мен тюль. Нәзік маталарды ұқыпты тазалау.">Мягкие стулья, пуфы, портьеры и тюль. Бережная чистка деликатных тканей.</p>
+          <div class="price"><b>от 1 000 ₸</b><small data-ru="за единицу" data-kz="бір дана">за единицу</small></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======= STEPS ======= -->
+<section id="steps">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag" data-ru="Как мы работаем" data-kz="Қалай жұмыс істейміз">Как мы работаем</span>
+      <h2 data-ru="Просто, быстро и удобно" data-kz="Қарапайым, тез әрі ыңғайлы">Просто, быстро и удобно</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step"><div class="n">01</div><h3 data-ru="Заявка" data-kz="Өтінім">Заявка</h3><p data-ru="Оставляете заявку на сайте или пишете в WhatsApp." data-kz="Сайтта өтінім қалдырасыз немесе WhatsApp-қа жазасыз.">Оставляете заявку на сайте или пишете в WhatsApp.</p></div>
+      <div class="step"><div class="n">02</div><h3 data-ru="Расчёт" data-kz="Есептеу">Расчёт</h3><p data-ru="Согласуем цену и удобное время выезда мастера." data-kz="Бағаны және шебердің келетін уақытын келісеміз.">Согласуем цену и удобное время выезда мастера.</p></div>
+      <div class="step"><div class="n">03</div><h3 data-ru="Чистка" data-kz="Тазалау">Чистка</h3><p data-ru="Мастер приезжает и чистит на дому или забирает изделие." data-kz="Шебер келіп үйде тазалайды немесе затты алып кетеді.">Мастер приезжает и чистит на дому или забирает изделие.</p></div>
+      <div class="step"><div class="n">04</div><h3 data-ru="Оплата" data-kz="Төлем">Оплата</h3><p data-ru="Платите после работы, когда видите результат." data-kz="Нәтижені көргеннен кейін, жұмыстан соң төлейсіз.">Платите после работы, когда видите результат.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= WHY ======= -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag" data-ru="Почему выбирают нас" data-kz="Неге бізді таңдайды">Почему выбирают нас</span>
+      <h2 data-ru="Качество, которому доверяют" data-kz="Сенуге болатын сапа">Качество, которому доверяют</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><div class="ic">🌿</div><h3 data-ru="Безопасная химия" data-kz="Қауіпсіз химия">Безопасная химия</h3><p data-ru="Используем средства, безопасные для детей и домашних животных." data-kz="Балалар мен үй жануарларына қауіпсіз құралдарды қолданамыз.">Используем средства, безопасные для детей и домашних животных.</p></div>
+      <div class="why-card"><div class="ic">🚗</div><h3 data-ru="Выезд по городу" data-kz="Қала бойынша шығу">Выезд по городу</h3><p data-ru="Бесплатный выезд мастера по всему Шымкенту в удобное время." data-kz="Шымкент бойынша шебердің тегін шығуы, ыңғайлы уақытта.">Бесплатный выезд мастера по всему Шымкенту в удобное время.</p></div>
+      <div class="why-card"><div class="ic">💯</div><h3 data-ru="Результат с гарантией" data-kz="Кепілдікпен нәтиже">Результат с гарантией</h3><p data-ru="Названная цена не меняется, а оплата только после результата." data-kz="Айтылған баға өзгермейді, төлем тек нәтижеден кейін.">Названная цена не меняется, а оплата только после результата.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CONTACT / FORM ======= -->
+<section class="contact" id="contact">
+  <div class="wrap form-shell">
+    <div class="form-side">
+      <span class="sec-tag" data-ru="Связаться с нами" data-kz="Бізбен байланысу">Связаться с нами</span>
+      <h2 data-ru="Оставьте заявку — перезвоним за 15 минут" data-kz="Өтінім қалдырыңыз — 15 минутта қоңырау шаламыз">Оставьте заявку — перезвоним за 15 минут</h2>
+      <p data-ru="Заполните форму, и заявка сразу придёт нам в WhatsApp. Ответим быстро и рассчитаем стоимость." data-kz="Форманы толтырыңыз, өтінім бірден WhatsApp-қа келеді. Тез жауап беріп, бағасын есептейміз.">Заполните форму, и заявка сразу придёт нам в WhatsApp. Ответим быстро и рассчитаем стоимость.</p>
+      <div class="contact-line"><span class="ic">📞</span><div><small data-ru="Телефон / WhatsApp" data-kz="Телефон / WhatsApp">Телефон / WhatsApp</small><span id="phoneText">+7 700 000 00 00</span></div></div>
+      <div class="contact-line"><span class="ic">📍</span><div><small data-ru="Город" data-kz="Қала">Город</small><span data-ru="Шымкент, выезд по всему городу" data-kz="Шымкент, қала бойынша шығу">Шымкент, выезд по всему городу</span></div></div>
+      <div class="contact-line"><span class="ic">🕘</span><div><small data-ru="Режим работы" data-kz="Жұмыс уақыты">Режим работы</small><span data-ru="Ежедневно, 09:00 — 21:00" data-kz="Күн сайын, 09:00 — 21:00">Ежедневно, 09:00 — 21:00</span></div></div>
+    </div>
+
+    <div class="form-card">
+      <h3 data-ru="Форма заявки" data-kz="Өтінім формасы">Форма заявки</h3>
+      <p class="sub" data-ru="Заполните 3 поля — остальное мы сделаем сами." data-kz="3 өрісті толтырыңыз — қалғанын өзіміз жасаймыз.">Заполните 3 поля — остальное мы сделаем сами.</p>
+
+      <div class="field" id="f-name">
+        <label data-ru="Ваше имя" data-kz="Атыңыз">Ваше имя</label>
+        <input type="text" id="name" data-ph-ru="Например, Айдос" data-ph-kz="Мысалы, Айдос" placeholder="Например, Айдос">
+        <div class="err" data-ru="Введите имя" data-kz="Атыңызды жазыңыз">Введите имя</div>
+      </div>
+
+      <div class="field" id="f-phone">
+        <label data-ru="Номер телефона" data-kz="Телефон нөмірі">Номер телефона</label>
+        <input type="tel" id="phone" placeholder="+7 (___) ___-__-__">
+        <div class="err" data-ru="Введите корректный номер" data-kz="Дұрыс нөмір жазыңыз">Введите корректный номер</div>
+      </div>
+
+      <div class="field" id="f-service">
+        <label data-ru="Что нужно почистить?" data-kz="Нені тазалау керек?">Что нужно почистить?</label>
+        <select id="service">
+          <option value="" data-ru="— Выберите услугу —" data-kz="— Қызметті таңдаңыз —">— Выберите услугу —</option>
+          <option data-ru="Диван / кресло" data-kz="Диван / кресло">Диван / кресло</option>
+          <option data-ru="Ковёр / палас" data-kz="Кілем / палас">Ковёр / палас</option>
+          <option data-ru="Салон автомобиля" data-kz="Көлік салоны">Салон автомобиля</option>
+          <option data-ru="Банкетный зал" data-kz="Банкет залы">Банкетный зал</option>
+          <option data-ru="Матрас / кровать" data-kz="Матрас / төсек">Матрас / кровать</option>
+          <option data-ru="Стулья / шторы" data-kz="Орындық / перде">Стулья / шторы</option>
+          <option data-ru="Другое" data-kz="Басқа">Другое</option>
+        </select>
+        <div class="err" data-ru="Выберите услугу" data-kz="Қызметті таңдаңыз">Выберите услугу</div>
+      </div>
+
+      <div class="field">
+        <label data-ru="Комментарий (необязательно)" data-kz="Түсініктеме (міндетті емес)">Комментарий (необязательно)</label>
+        <textarea id="comment" data-ph-ru="Адрес, количество, пятна и т.д." data-ph-kz="Мекенжай, саны, дақтар т.б." placeholder="Адрес, количество, пятна и т.д."></textarea>
+      </div>
+
+      <button class="btn wa" onclick="sendForm()">
+        <span style="font-size:1.2rem">✆</span>
+        <span data-ru="Отправить в WhatsApp" data-kz="WhatsApp-қа жіберу">Отправить в WhatsApp</span>
+      </button>
+      <p class="form-note" data-ru="Нажимая кнопку, вы соглашаетесь на обработку данных" data-kz="Батырманы басу арқылы деректерді өңдеуге келісесіз">Нажимая кнопку, вы соглашаетесь на обработку данных</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FOOTER ======= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="logo"><span class="mark">✦</span>TAZA<span style="color:var(--green-bright)">.kz</span></a>
+        <p data-ru="Профессиональная химчистка в Шымкенте. Диваны, ковры, авто, банкетные залы и мягкая мебель." data-kz="Шымкенттегі кәсіби химчистка. Диван, кілем, көлік, банкет залдары мен жұмсақ жиһаз.">Профессиональная химчистка в Шымкенте. Диваны, ковры, авто, банкетные залы и мягкая мебель.</p>
+      </div>
+      <div class="foot-col">
+        <h4 data-ru="Услуги" data-kz="Қызметтер">Услуги</h4>
+        <a href="#services" data-ru="Чистка диванов" data-kz="Диван тазалау">Чистка диванов</a>
+        <a href="#services" data-ru="Чистка ковров" data-kz="Кілем тазалау">Чистка ковров</a>
+        <a href="#services" data-ru="Химчистка авто" data-kz="Көлік химчистка">Химчистка авто</a>
+        <a href="#services" data-ru="Банкетные залы" data-kz="Банкет залдары">Банкетные залы</a>
+      </div>
+      <div class="foot-col">
+        <h4 data-ru="Контакты" data-kz="Байланыс">Контакты</h4>
+        <a href="#" id="footPhone">+7 700 000 00 00</a>
+        <a href="#" id="footWa" data-ru="Написать в WhatsApp" data-kz="WhatsApp-қа жазу">Написать в WhatsApp</a>
+        <a href="#" data-ru="Шымкент, Казахстан" data-kz="Шымкент, Қазақстан">Шымкент, Казахстан</a>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 TAZA.kz — <span data-ru="Все права защищены" data-kz="Барлық құқықтар қорғалған">Все права защищены</span></div>
+  </div>
+</footer>
+
+<a href="#" class="wa-float" id="waFloat" aria-label="WhatsApp">✆</a>
+
+<script>
+  /* ===== НАСТРОЙКА: впиши сюда свой номер WhatsApp (без + и пробелов) ===== */
+  const WHATSAPP_NUMBER = "77716373946"; // +7 771 637 39 46
+
+  /* применяем номер по сайту */
+  (function(){
+    const pretty = "+" + WHATSAPP_NUMBER.replace(/(\d)(\d{3})(\d{3})(\d{2})(\d{2})/, "$1 $2 $3 $4 $5");
+    document.getElementById('phoneText').textContent = pretty;
+    document.getElementById('footPhone').textContent = pretty;
+    document.getElementById('footPhone').href = "tel:+"+WHATSAPP_NUMBER;
+    const waLink = "https://wa.me/"+WHATSAPP_NUMBER;
+    document.getElementById('footWa').href = waLink;
+    document.getElementById('waFloat').href = waLink;
+  })();
+
+  /* ===== ЯЗЫК ===== */
+  let lang = 'ru';
+  function setLang(l){
+    lang = l;
+    document.getElementById('ru').classList.toggle('active', l==='ru');
+    document.getElementById('kz').classList.toggle('active', l==='kz');
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-ru]').forEach(el=>{
+      const val = el.getAttribute('data-'+l);
+      if(val!==null) el.innerHTML = val;
+    });
+    document.querySelectorAll('[data-ph-ru]').forEach(el=>{
+      const val = el.getAttribute('data-ph-'+l);
+      if(val!==null) el.placeholder = val;
+    });
+  }
+
+  /* ===== БУРГЕР ===== */
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', ()=> navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> navLinks.classList.remove('open')));
+
+  /* ===== ФОРМА → WHATSAPP ===== */
+  function sendForm(){
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const service = document.getElementById('service').value;
+    const comment = document.getElementById('comment').value.trim();
+
+    let ok = true;
+    function mark(id, cond){
+      document.getElementById(id).classList.toggle('invalid', !cond);
+      if(!cond) ok = false;
+    }
+    mark('f-name', name.length>=2);
+    mark('f-phone', phone.replace(/\D/g,'').length>=10);
+    mark('f-service', service!=="");
+    if(!ok) return;
+
+    const L = {
+      ru:{t:"Новая заявка с сайта TAZA.kz",n:"Имя",p:"Телефон",s:"Услуга",c:"Комментарий"},
+      kz:{t:"TAZA.kz сайтынан жаңа өтінім",n:"Аты",p:"Телефон",s:"Қызмет",c:"Түсініктеме"}
+    }[lang];
+
+    let msg = `*${L.t}*\n\n${L.n}: ${name}\n${L.p}: ${phone}\n${L.s}: ${service}`;
+    if(comment) msg += `\n${L.c}: ${comment}`;
+
+    const url = "https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg);
+    window.open(url, "_blank");
+  }
+
+  /* убрать ошибку при вводе */
+  ['name','phone','service'].forEach(id=>{
+    document.getElementById(id).addEventListener('input', e=>{
+      e.target.closest('.field').classList.remove('invalid');
+    });
+  });
+</script>
+</body>
+</html>
